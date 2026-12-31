@@ -1,0 +1,71 @@
+{
+  "name": "videohop",
+  "displayName": "VideoHop",
+  "description": "Play videos inside VS Code, with sound.",
+  "version": "0.1.0",
+  "publisher": "crushjs",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/crushjs-dev/VideoHop.git" },
+  "icon": "media/icon.png",
+  "galleryBanner": { "color": "#1A2FB8", "theme": "dark" },
+  "keywords": ["video", "player", "media", "mp4", "mkv", "mov", "webm", "avi", "ffmpeg", "preview"],
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other"],
+  "extensionKind": ["workspace"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      { "command": "videohop.openFile", "title": "Open Video File...", "category": "VideoHop" },
+      { "command": "videohop.openUrl", "title": "Open Video URL...", "category": "VideoHop" },
+      { "command": "videohop.openToSide", "title": "Play Video to the Side", "category": "VideoHop" },
+      { "command": "videohop.clearCache", "title": "Clear Converted Video Cache", "category": "VideoHop" }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "videohop.openToSide",
+          "when": "resourceExtname =~ /^\\.(mp4|m4v|mov|webm|mkv|avi|wmv|flv|mpg|mpeg|3gp|ogv)$/i",
+          "group": "navigation@10"
+        }
+      ],
+      "commandPalette": [{ "command": "videohop.openToSide", "when": "false" }]
+    },
+    "customEditors": [
+      {
+        "viewType": "videohop.player",
+        "displayName": "VideoHop Player",
+        "priority": "default",
+        "selector": [
+          { "filenamePattern": "*.{mp4,m4v,mov,webm,mkv,avi,wmv,flv,mpg,mpeg,3gp,ogv}" }
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.editorAssociations": {
+        "*.{mp4,m4v,mov,webm,mkv,avi,wmv,flv,mpg,mpeg,3gp,ogv}": "videohop.player"
+      }
+    },
+    "configuration": {
+      "title": "VideoHop",
+      "properties": {
+        "videohop.ffmpegPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "markdownDescription": "Full path to `ffmpeg` (`ffprobe` must be in the same folder). Leave empty to find it automatically."
+        },
+        "videohop.autoplay": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start playing as soon as a video opens."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "bash test/e2e/run.sh",
+    "package": "npx --yes @vscode/vsce package"
+  }
+}

@@ -1,0 +1,77 @@
+:root { --accent: #3b9eff; --ease: cubic-bezier(.2, .8, .2, 1); }
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; }
+[hidden] { display: none !important; }
+
+#player { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff; font: 13px/1.4 var(--vscode-font-family, system-ui); user-select: none; container-type: inline-size; }
+#player:not(.controls-on) { cursor: none; }
+video { width: 100%; height: 100%; display: block; outline: none; object-fit: contain; opacity: 0; transition: opacity .3s; }
+.loaded video { opacity: 1; }
+
+/* Messages */
+#status { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; padding: 24px; color: #d8d8d8; text-align: center; overflow-wrap: anywhere; }
+progress { width: min(260px, 70%); height: 4px; appearance: none; border: 0; border-radius: 2px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #ffffff2e; }
+progress::-webkit-progress-value { background: var(--accent); transition: width .3s; }
+#notice { position: absolute; z-index: 3; inset: 12px 12px auto; width: fit-content; max-width: 560px; box-sizing: border-box; margin: 0 auto; padding: 8px 14px; border-radius: 8px; background: #3a2f10f0; color: #ffe2a0; }
+.spinner { width: 34px; height: 34px; box-sizing: border-box; border: 3px solid #ffffff38; border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+#buffering { position: absolute; inset: 0; margin: auto; pointer-events: none; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Short on-screen confirmation of keyboard actions */
+#flash { position: absolute; left: 50%; top: 18%; padding: 8px 16px; border-radius: 8px; background: #000000b0; font-size: 16px; font-weight: 600; opacity: 0; pointer-events: none; transform: translateX(-50%); }
+#flash.go { animation: flash .8s var(--ease); }
+@keyframes flash { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Control bar */
+#bar { position: absolute; inset: auto 0 0; padding: 48px 16px 10px; background: linear-gradient(transparent, #000000d0); opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
+.controls-on #bar { opacity: 1; transform: none; pointer-events: auto; }
+.row { display: flex; align-items: center; gap: 2px; }
+.spacer { flex: 1; }
+button { flex: none; min-width: 36px; height: 36px; display: grid; place-items: center; padding: 0 6px; border: 0; border-radius: 8px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, transform .15s var(--ease); }
+button:hover { background: #ffffff26; }
+button:active { transform: scale(.92); }
+button[aria-pressed="true"] { color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+svg { width: 22px; height: 22px; fill: currentColor; }
+.line svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.line .solid { fill: currentColor; }
+#big-play { position: absolute; inset: 0; margin: auto; width: 76px; height: 76px; border-radius: 50%; background: #000000a0; animation: pop .2s var(--ease); }
+#big-play:hover { background: #000000d0; }
+#big-play svg { width: 40px; height: 40px; }
+.playing #big-play { display: none; }
+svg text { fill: currentColor; stroke: none; font-size: 7.5px; font-weight: 700; text-anchor: middle; }
+#play svg { width: 28px; height: 28px; }
+#player:not(.playing) .when-playing, .playing .when-paused { display: none; }
+#player:not(.muted) .cross, .muted .wave { display: none; }
+#time { padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total { opacity: .7; }
+
+/* Sliders */
+input[type="range"] { --fill: 0%; appearance: none; height: 16px; margin: 0; background: none; border-radius: 4px; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(#fff, #fff) 0 / var(--fill) 100% no-repeat, #ffffff40; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: #fff; transform: scale(.8); transition: transform .15s var(--ease); }
+input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1); }
+#timeline { position: relative; }
+#seek { --buffered: 0%; display: block; width: 100%; }
+#seek::-webkit-slider-runnable-track { background: linear-gradient(var(--accent), var(--accent)) 0 / var(--fill) 100% no-repeat, linear-gradient(#ffffff50, #ffffff50) 0 / var(--buffered) 100% no-repeat, #ffffff33; }
+#hover-time { position: absolute; bottom: 20px; left: 0; padding: 3px 8px; border-radius: 6px; background: #1c1c1ef0; font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none; transform: translateX(-50%); }
+#volume-group { display: flex; align-items: center; }
+#volume { width: 0; opacity: 0; transition: width .25s var(--ease), opacity .2s; }
+#volume-group:hover #volume, #volume-group:focus-within #volume { width: 76px; opacity: 1; margin: 0 6px; }
+
+/* Speed menu */
+#speed-group { position: relative; }
+#speed-menu { position: absolute; right: 0; bottom: 44px; width: 104px; max-height: calc(100vh - 110px); overflow-y: auto; box-sizing: border-box; padding: 4px; border-radius: 10px; background: #1c1c1ef5; box-shadow: 0 8px 28px #00000080; animation: pop .18s var(--ease); }
+#speed-menu button { width: 100%; height: 28px; font-weight: 400; }
+#speed-menu button[aria-checked="true"] { color: var(--accent); font-weight: 700; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+
+/* Narrow panels keep the essentials */
+@container (max-width: 520px) {
+  #bar { padding: 40px 8px 6px; }
+  #volume-group:hover #volume, #volume-group:focus-within #volume { width: 48px; }
+  #loop { display: none; }
+}
+@container (max-width: 420px) { .total, #back, #forward { display: none; } #time { padding: 0 4px; } }
+@container (max-width: 300px) { #speed-group, #volume { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } #speed-menu, #flash.go { animation-timing-function: step-end; } }
