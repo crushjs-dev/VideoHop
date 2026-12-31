@@ -31,6 +31,8 @@ button { flex: none; min-width: 36px; height: 36px; display: grid; place-items: 
 button:hover { background: #ffffff26; }
 button:active { transform: scale(.92); }
 button[aria-pressed="true"] { color: var(--accent); }
+/* VS Code outlines every focused control; keep that for keyboard use only. */
+button:focus:not(:focus-visible), input:focus:not(:focus-visible) { outline: none; }
 button:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 svg { width: 22px; height: 22px; fill: currentColor; }
 .line svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
