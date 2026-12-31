@@ -2,7 +2,19 @@
 
 Plays videos inside VS Code, with sound. Click a video in the Explorer to open it.
 
+![A sunset video playing in a VS Code tab, with the player controls below it](screenshots/player.png)
+
 Plays MP4, M4V, MOV, WebM, MKV, AVI, WMV, FLV, MPG, 3GP and OGV.
+
+## Screenshots
+
+Watch next to your code with **Play Video to the Side**:
+
+![A code file on the left and the video playing on the right](screenshots/side.png)
+
+Change the speed from 0.25x to 3x:
+
+![The speed menu open above the player controls](screenshots/speed.png)
 
 ## ffmpeg
 
