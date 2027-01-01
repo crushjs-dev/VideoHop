@@ -47,4 +47,4 @@ or straight away with **VideoHop: Clear Converted Video Cache**.
 
 ## Development
 
-`npm test` runs the quick tests, `npm run test:e2e` plays clips in a temporary VS Code window (macOS), and `npm run package` builds the `.vsix`.
+`pnpm test` runs the quick tests, `pnpm test:e2e` plays clips in a temporary VS Code window (macOS), and `pnpm run package` builds the `.vsix`.

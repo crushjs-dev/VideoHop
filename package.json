@@ -66,6 +66,6 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "test:e2e": "bash test/e2e/run.sh",
-    "package": "npx --yes @vscode/vsce package"
+    "package": "pnpm dlx @vscode/vsce package"
   }
 }
